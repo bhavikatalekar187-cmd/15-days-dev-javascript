@@ -39,6 +39,31 @@ function paint() {
     letters[i].className = state;
   }
 }
+// Best speed for each test length. Only accurate rounds can set a record.
+const minimumAccuracy = 90;
+function readBest() {
+  try {
+    const value = Number(localStorage.getItem("typerush-best-" + duration));
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  } catch {
+    return 0;
+  }
+}
+function saveBest(wpm, accuracy) {
+  if (accuracy < minimumAccuracy || wpm <= readBest()) return;
+  try {
+    localStorage.setItem("typerush-best-" + duration, String(wpm));
+  } catch {
+    // Storage can be blocked; the test itself still works.
+  }
+  showBest();
+}
+function showBest() {
+  const best = readBest();
+  get("best").textContent = best
+    ? `Best for ${duration}s: ${best} WPM`
+    : `No best for ${duration}s yet (needs ${minimumAccuracy}% accuracy)`;
+}
 function reset(ready) {
   clearInterval(timer);
   started = null;
@@ -49,6 +74,7 @@ function reset(ready) {
   get("duration").disabled = false;
   showLive(0);
   paint();
+  showBest();
   get("result").hidden = true;
   get("start").hidden = ready;
   get("restart").hidden = !ready;
@@ -82,6 +108,7 @@ function finish(seconds) {
     Characters: total,
     Incorrect: incorrect,
   };
+  saveBest(wpm, accuracy);
   const result = get("result");
   result.replaceChildren();
   for (const [key, value] of Object.entries(stats)) {

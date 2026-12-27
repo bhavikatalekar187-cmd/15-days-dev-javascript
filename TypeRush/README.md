@@ -37,6 +37,8 @@ While typing, a line under the input shows live WPM (after the first second) and
 
 Choose a test length of 30, 60 or 120 seconds before the clock starts. References to one minute below describe the default.
 
+The best WPM for each length is saved in the browser. A round needs at least 90% accuracy to set it.
+
 ## Technology stack
 
 | Technology | Responsibility |
@@ -169,4 +171,4 @@ Target current Chrome, Edge, Firefox and Safari releases. Mobile keyboards may a
 
 ## Data privacy and responsible usage
 
-Typed text stays in page memory. Practice using the supplied passages. A shared screen may expose whatever is in the input field.
+Typed text stays in page memory. Only the best WPM values are saved in the browser. Practice using the supplied passages. A shared screen may expose whatever is in the input field.
