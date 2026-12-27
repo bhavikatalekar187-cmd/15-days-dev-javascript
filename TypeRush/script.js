@@ -27,6 +27,17 @@ function showLive(seconds) {
   const accuracy = stats.total ? stats.accuracy + "%" : "–";
   get("live").textContent = `Live WPM: ${wpm} · Accuracy: ${accuracy}`;
 }
+// Each passage character has its own span that can be marked right or wrong.
+function paint() {
+  const letters = get("passage").children;
+  for (let i = 0; i < letters.length; i++) {
+    let state = "";
+    if (i < accepted.length) {
+      state = accepted[i] === passage[i] ? "correct" : "wrong";
+    }
+    letters[i].className = state;
+  }
+}
 function reset(ready) {
   clearInterval(timer);
   started = null;
@@ -35,6 +46,7 @@ function reset(ready) {
   entry.maxLength = passage.length;
   get("timer").textContent = "60s";
   showLive(0);
+  paint();
   get("result").hidden = true;
   get("start").hidden = ready;
   get("restart").hidden = !ready;
@@ -48,7 +60,13 @@ function newParagraph() {
   const sample = choices[Math.floor(Math.random() * choices.length)];
   passage = sample.text;
   get("topic").textContent = sample.topic;
-  get("passage").textContent = passage;
+  get("passage").replaceChildren(
+    ...[...passage].map((letter) => {
+      const span = document.createElement("span");
+      span.textContent = letter;
+      return span;
+    }),
+  );
   reset(false);
 }
 function finish(seconds) {
@@ -87,6 +105,7 @@ function tick() {
   }
   accepted = entry.value;
   showLive(elapsed);
+  paint();
   if (accepted.length === passage.length) finish(elapsed);
 }
 entry.addEventListener("input", () => {

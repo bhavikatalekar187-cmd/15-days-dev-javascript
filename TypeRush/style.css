@@ -158,3 +158,12 @@ textarea {
 #result span {
   display: grid;
 }
+#passage .correct {
+  color: #72eab0;
+}
+/* The underline and background keep mistakes visible without relying on colour. */
+#passage .wrong {
+  color: #ff9d9d;
+  background: #5a262b;
+  text-decoration: underline;
+}
