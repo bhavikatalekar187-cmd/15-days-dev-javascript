@@ -33,6 +33,8 @@ The deferred data script loads before the event listeners. Starting enables the 
 
 The following actions describe what the current interface supports. Ideas under [Future enhancements](#future-enhancements) are proposals.
 
+While typing, a line under the input shows live WPM (after the first second) and accuracy.
+
 ## Technology stack
 
 | Technology | Responsibility |

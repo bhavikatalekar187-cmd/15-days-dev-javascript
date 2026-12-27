@@ -6,6 +6,27 @@ let passage = "",
   started = null,
   timer = null,
   accepted = "";
+// Used for both the live line and the final result, so they always agree.
+function measure(seconds) {
+  let correct = 0;
+  for (let i = 0; i < accepted.length; i++) {
+    if (accepted[i] === passage[i]) correct++;
+  }
+  const total = accepted.length;
+  return {
+    wpm: seconds ? Math.round((total * 12) / seconds) : 0,
+    accuracy: total ? Math.round((correct * 100) / total) : 0,
+    total,
+    incorrect: total - correct,
+  };
+}
+function showLive(seconds) {
+  // Speed is unreliably high in the first second, so wait before showing it.
+  const stats = measure(seconds);
+  const wpm = seconds >= 1 ? stats.wpm : "–";
+  const accuracy = stats.total ? stats.accuracy + "%" : "–";
+  get("live").textContent = `Live WPM: ${wpm} · Accuracy: ${accuracy}`;
+}
 function reset(ready) {
   clearInterval(timer);
   started = null;
@@ -13,6 +34,7 @@ function reset(ready) {
   entry.disabled = !ready;
   entry.maxLength = passage.length;
   get("timer").textContent = "60s";
+  showLive(0);
   get("result").hidden = true;
   get("start").hidden = ready;
   get("restart").hidden = !ready;
@@ -32,16 +54,12 @@ function newParagraph() {
 function finish(seconds) {
   clearInterval(timer);
   entry.disabled = true;
-  let correct = 0;
-  for (let i = 0; i < accepted.length; i++) {
-    if (accepted[i] === passage[i]) correct++;
-  }
-  const total = accepted.length;
+  const { wpm, accuracy, total, incorrect } = measure(seconds);
   const stats = {
-    WPM: seconds ? Math.round((total * 12) / seconds) : 0,
-    Accuracy: (total ? Math.round((correct * 100) / total) : 0) + "%",
+    WPM: wpm,
+    Accuracy: accuracy + "%",
     Characters: total,
-    Incorrect: total - correct,
+    Incorrect: incorrect,
   };
   const result = get("result");
   result.replaceChildren();
@@ -68,6 +86,7 @@ function tick() {
     return;
   }
   accepted = entry.value;
+  showLive(elapsed);
   if (accepted.length === passage.length) finish(elapsed);
 }
 entry.addEventListener("input", () => {
