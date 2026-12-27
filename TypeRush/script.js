@@ -8,6 +8,8 @@ let passage = "",
   accepted = "",
   duration = 60,
   pasted = false;
+// Expected characters that were mistyped, even if corrected afterwards.
+const missed = new Map();
 // Used for both the live line and the final result, so they always agree.
 function measure(seconds) {
   let correct = 0;
@@ -39,6 +41,25 @@ function paint() {
     }
     letters[i].className = state;
   }
+}
+function recordMisses(value) {
+  // Only newly added characters count; edits in the middle would shift the rest.
+  if (!value.startsWith(accepted)) return;
+  for (let i = accepted.length; i < value.length; i++) {
+    const expected = passage[i];
+    if (value[i] !== expected) {
+      missed.set(expected, (missed.get(expected) || 0) + 1);
+    }
+  }
+}
+function showPractice() {
+  const worst = [...missed].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  get("practice").hidden = worst.length === 0;
+  get("practice").textContent =
+    "Keys to practise: " +
+    worst
+      .map(([key, count]) => `${key === " " ? "space" : key} (${count}×)`)
+      .join(", ");
 }
 // Best speed for each test length. Only accurate rounds can set a record.
 const minimumAccuracy = 90;
@@ -73,6 +94,8 @@ function reset(ready) {
   pasted = false;
   entry.disabled = !ready;
   entry.maxLength = passage.length;
+  missed.clear();
+  get("practice").hidden = true;
   get("timer").textContent = duration + "s";
   get("duration").disabled = false;
   showLive(0);
@@ -123,6 +146,7 @@ function finish(seconds) {
     result.append(cell);
   }
   result.hidden = false;
+  showPractice();
   get("hint").textContent =
     seconds >= duration
       ? "Time is up. Here are your results."
@@ -151,6 +175,8 @@ entry.addEventListener("input", (event) => {
     get("duration").disabled = true;
     timer = setInterval(tick, 100);
   }
+  // Typing after the deadline is not part of the round.
+  if (performance.now() - started < duration * 1000) recordMisses(entry.value);
   tick();
 });
 for (const id of ["start", "restart"])

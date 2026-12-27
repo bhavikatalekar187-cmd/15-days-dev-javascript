@@ -160,6 +160,10 @@ select {
 #best {
   margin-bottom: 10px;
 }
+#practice {
+  margin-top: 16px;
+  color: #ff9d9d;
+}
 select option {
   color: #101722;
 }

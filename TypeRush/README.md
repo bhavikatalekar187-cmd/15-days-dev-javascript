@@ -39,6 +39,8 @@ Choose a test length of 30, 60 or 120 seconds before the clock starts. Reference
 
 The best WPM for each length is saved in the browser. A round needs at least 90% accuracy and 10 seconds of typing to set it. Pasted rounds do not count.
 
+After a round, **Keys to practise** lists up to three characters that were mistyped most, including mistakes corrected before the end.
+
 ## Technology stack
 
 | Technology | Responsibility |
