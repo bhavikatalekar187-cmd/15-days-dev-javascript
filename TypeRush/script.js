@@ -5,7 +5,8 @@ const entry = get("entry");
 let passage = "",
   started = null,
   timer = null,
-  accepted = "";
+  accepted = "",
+  duration = 60;
 // Used for both the live line and the final result, so they always agree.
 function measure(seconds) {
   let correct = 0;
@@ -44,7 +45,8 @@ function reset(ready) {
   accepted = entry.value = "";
   entry.disabled = !ready;
   entry.maxLength = passage.length;
-  get("timer").textContent = "60s";
+  get("timer").textContent = duration + "s";
+  get("duration").disabled = false;
   showLive(0);
   paint();
   get("result").hidden = true;
@@ -72,6 +74,7 @@ function newParagraph() {
 function finish(seconds) {
   clearInterval(timer);
   entry.disabled = true;
+  get("duration").disabled = false;
   const { wpm, accuracy, total, incorrect } = measure(seconds);
   const stats = {
     WPM: wpm,
@@ -90,17 +93,17 @@ function finish(seconds) {
   }
   result.hidden = false;
   get("hint").textContent =
-    seconds >= 60
+    seconds >= duration
       ? "Time is up. Here are your results."
       : "Test complete. Here are your results.";
 }
 // Measure elapsed time independently of the browser's interval frequency.
 function tick() {
   const elapsed = (performance.now() - started) / 1000;
-  get("timer").textContent = Math.max(0, Math.ceil(60 - elapsed)) + "s";
-  if (elapsed >= 60) {
+  get("timer").textContent = Math.max(0, Math.ceil(duration - elapsed)) + "s";
+  if (elapsed >= duration) {
     entry.value = accepted;
-    finish(60);
+    finish(duration);
     return;
   }
   accepted = entry.value;
@@ -112,6 +115,8 @@ entry.addEventListener("input", () => {
   if (started === null) {
     if (!entry.value) return;
     started = performance.now();
+    // The length is fixed once the clock is running.
+    get("duration").disabled = true;
     timer = setInterval(tick, 100);
   }
   tick();
@@ -119,4 +124,9 @@ entry.addEventListener("input", () => {
 for (const id of ["start", "restart"])
   get(id).addEventListener("click", () => reset(true));
 get("new").addEventListener("click", newParagraph);
+get("duration").addEventListener("change", (event) => {
+  duration = Number(event.target.value);
+  reset(!get("restart").hidden);
+  event.target.focus();
+});
 newParagraph();

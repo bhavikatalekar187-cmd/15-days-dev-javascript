@@ -35,6 +35,8 @@ The following actions describe what the current interface supports. Ideas under 
 
 While typing, a line under the input shows live WPM (after the first second) and accuracy. Matching characters in the passage turn green, and mistakes are highlighted in red with an underline. Correcting a mistake removes its mark.
 
+Choose a test length of 30, 60 or 120 seconds before the clock starts. References to one minute below describe the default.
+
 ## Technology stack
 
 | Technology | Responsibility |

@@ -149,6 +149,16 @@ textarea {
 textarea {
   margin: 0 0 18px;
 }
+label {
+  margin: 16px 0 6px;
+}
+select {
+  width: auto;
+  margin-bottom: 14px;
+}
+select option {
+  color: #101722;
+}
 #result {
   display: flex;
   flex-wrap: wrap;
