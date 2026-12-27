@@ -6,7 +6,8 @@ let passage = "",
   started = null,
   timer = null,
   accepted = "",
-  duration = 60;
+  duration = 60,
+  pasted = false;
 // Used for both the live line and the final result, so they always agree.
 function measure(seconds) {
   let correct = 0;
@@ -41,6 +42,7 @@ function paint() {
 }
 // Best speed for each test length. Only accurate rounds can set a record.
 const minimumAccuracy = 90;
+const minimumSeconds = 10;
 function readBest() {
   try {
     const value = Number(localStorage.getItem("typerush-best-" + duration));
@@ -62,12 +64,13 @@ function showBest() {
   const best = readBest();
   get("best").textContent = best
     ? `Best for ${duration}s: ${best} WPM`
-    : `No best for ${duration}s yet (needs ${minimumAccuracy}% accuracy)`;
+    : `No best for ${duration}s yet (needs ${minimumAccuracy}% accuracy, typed for ${minimumSeconds}s+)`;
 }
 function reset(ready) {
   clearInterval(timer);
   started = null;
   accepted = entry.value = "";
+  pasted = false;
   entry.disabled = !ready;
   entry.maxLength = passage.length;
   get("timer").textContent = duration + "s";
@@ -108,7 +111,8 @@ function finish(seconds) {
     Characters: total,
     Incorrect: incorrect,
   };
-  saveBest(wpm, accuracy);
+  // Pasted or very short rounds would set records nobody could type.
+  if (!pasted && seconds >= minimumSeconds) saveBest(wpm, accuracy);
   const result = get("result");
   result.replaceChildren();
   for (const [key, value] of Object.entries(stats)) {
@@ -138,7 +142,8 @@ function tick() {
   paint();
   if (accepted.length === passage.length) finish(elapsed);
 }
-entry.addEventListener("input", () => {
+entry.addEventListener("input", (event) => {
+  if (/^insertFrom(Paste|Drop)/.test(event.inputType)) pasted = true;
   if (started === null) {
     if (!entry.value) return;
     started = performance.now();

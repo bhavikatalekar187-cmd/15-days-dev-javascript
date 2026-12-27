@@ -37,7 +37,7 @@ While typing, a line under the input shows live WPM (after the first second) and
 
 Choose a test length of 30, 60 or 120 seconds before the clock starts. References to one minute below describe the default.
 
-The best WPM for each length is saved in the browser. A round needs at least 90% accuracy to set it.
+The best WPM for each length is saved in the browser. A round needs at least 90% accuracy and 10 seconds of typing to set it. Pasted rounds do not count.
 
 ## Technology stack
 

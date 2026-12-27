@@ -156,6 +156,10 @@ select {
   width: auto;
   margin-bottom: 14px;
 }
+#live,
+#best {
+  margin-bottom: 10px;
+}
 select option {
   color: #101722;
 }
