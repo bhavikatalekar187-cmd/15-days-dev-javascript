@@ -1,0 +1,30 @@
+.display {
+  background: #09223b;
+  color: white;
+  min-height: 100vh;
+  padding: 4vw;
+}
+.display time,
+.display h1 {
+  font: 600 3vw system-ui;
+}
+.display article {
+  padding: 2vw;
+  background: #153e62;
+  border-radius: 16px;
+}
+.display strong {
+  font-size: clamp(42px, 7vw, 130px);
+  color: #70f4da;
+}
+.display h2 {
+  margin-top: 5vh;
+  font-size: 3vw;
+}
+.display p {
+  color: #fff;
+  font-size: 2vw;
+}
+.display #board {
+  font-size: clamp(20px, 3vw, 60px);
+}
