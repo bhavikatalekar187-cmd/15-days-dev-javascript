@@ -1,0 +1,39 @@
+#planner {
+  margin-top: 16px;
+}
+#planner td {
+  padding: 6px;
+  min-width: 110px;
+}
+#planner td:first-child {
+  min-width: 135px;
+  position: sticky;
+  left: 0;
+  background: white;
+}
+#planner table {
+  table-layout: fixed;
+  min-width: 960px;
+}
+#planner button {
+  width: 100%;
+  font-size: 12px;
+  border: 0;
+  margin-bottom: 4px;
+  padding: 8px 2px;
+}
+.Morning {
+  background: #dbeafe;
+}
+.Afternoon {
+  background: #fef3c7;
+}
+.Evening {
+  background: #ede9fe;
+}
+.tools {
+  max-width: 100%;
+}
+#list td:nth-child(3) {
+  min-width: 210px;
+}

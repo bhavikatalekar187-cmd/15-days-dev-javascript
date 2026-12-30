@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShiftSync</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/calendar.css" />
+    <link rel="stylesheet" href="css/print.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body class="app">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.svg" width="36" height="36" alt="" />ShiftSync
+      </div>
+      <nav>
+        <a href="#overview">Overview</a><a href="#week">Weekly Schedule</a
+        ><a href="#people">Employees</a><a href="#availability">Availability</a
+        ><a href="#hours">Working Hours</a>
+      </nav>
+    </header>
+    <main class="stack" id="overview">
+      <section class="row between">
+        <div>
+          <h1>Team planner</h1>
+          <p>Bring your entire team's schedule together.</p>
+          <div class="row">
+            <button id="sample">Load sample week</button
+            ><button id="register">
+              <img
+                width="18"
+                height="18"
+                alt=""
+                src="assets/icons/add.svg"
+              />Employee
+            </button>
+          </div>
+        </div>
+        <img
+          class="hero"
+          src="assets/images/hero.webp"
+          alt="Calendar and scheduling team"
+        />
+      </section>
+      <div role="alert" id="notice"></div>
+      <div id="overviewStats" class="stats card"></div>
+      <section class="card" id="week">
+        <div class="row between">
+          <div class="row">
+            <button id="prev" aria-label="Previous week">‹</button
+            ><b id="range"></b
+            ><button id="next" aria-label="Next week">›</button>
+          </div>
+          <div class="row tools">
+            <select id="filter" aria-label="Department"></select
+            ><button id="print">Print</button
+            ><button id="addShift" class="primary">
+              <img
+                width="18"
+                height="18"
+                alt=""
+                src="assets/icons/add.svg"
+              />Add Shift
+            </button>
+          </div>
+        </div>
+        <div id="planner"></div>
+        <div class="center" id="none">
+          <img
+            class="empty"
+            src="assets/images/empty.webp"
+            alt="Calendar and clock"
+          />Register employees or load the sample week.
+        </div>
+      </section>
+      <section class="card" id="hours">
+        <h2>Working hours</h2>
+        <div id="totals"></div>
+      </section>
+      <section class="card" id="people">
+        <h2 id="availability">Employees and availability</h2>
+        <div id="list"></div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <form id="editor">
+        <h2 id="title"></h2>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <div class="row">
+          <button class="primary">Save</button
+          ><button id="cancel" type="button">
+            <img
+              width="18"
+              height="18"
+              alt=""
+              src="assets/icons/clear.svg"
+            />Cancel</button
+          ><button id="remove" type="button">Remove shift</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

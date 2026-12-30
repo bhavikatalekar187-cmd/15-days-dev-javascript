@@ -1,0 +1,10 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #515b7d;
+  --line: #e2e8f0;
+  --accent: #5146ce;
+  --contrast: #ffffff;
+  color-scheme: light;
+}

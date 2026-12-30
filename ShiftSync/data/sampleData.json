@@ -1,0 +1,966 @@
+{
+  "employees": [
+    {
+      "employeeId": "E001",
+      "name": "Anaya Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Sales",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E001",
+          "weekday": 0,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E001",
+          "weekday": 1,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E001",
+          "weekday": 2,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E001",
+          "weekday": 3,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E001",
+          "weekday": 4,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E002",
+      "name": "Kiran Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Sales",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E002",
+          "weekday": 1,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E002",
+          "weekday": 2,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E002",
+          "weekday": 3,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E002",
+          "weekday": 4,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E002",
+          "weekday": 5,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E003",
+      "name": "Dev Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Sales",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E003",
+          "weekday": 2,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E003",
+          "weekday": 3,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E003",
+          "weekday": 4,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E003",
+          "weekday": 5,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E003",
+          "weekday": 6,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E004",
+      "name": "Saloni Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Sales",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E004",
+          "weekday": 3,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E004",
+          "weekday": 4,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E004",
+          "weekday": 5,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E004",
+          "weekday": 6,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E004",
+          "weekday": 0,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E005",
+      "name": "Nikhil Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Operations",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E005",
+          "weekday": 4,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E005",
+          "weekday": 5,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E005",
+          "weekday": 6,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E005",
+          "weekday": 0,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E005",
+          "weekday": 1,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E006",
+      "name": "Jia Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Operations",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E006",
+          "weekday": 5,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E006",
+          "weekday": 6,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E006",
+          "weekday": 0,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E006",
+          "weekday": 1,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E006",
+          "weekday": 2,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E007",
+      "name": "Mihir Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Operations",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E007",
+          "weekday": 6,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E007",
+          "weekday": 0,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E007",
+          "weekday": 1,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E007",
+          "weekday": 2,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E007",
+          "weekday": 3,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E008",
+      "name": "Neha Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Operations",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E008",
+          "weekday": 0,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E008",
+          "weekday": 1,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E008",
+          "weekday": 2,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E008",
+          "weekday": 3,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E008",
+          "weekday": 4,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E009",
+      "name": "Kabir Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Support",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E009",
+          "weekday": 1,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E009",
+          "weekday": 2,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E009",
+          "weekday": 3,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E009",
+          "weekday": 4,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E009",
+          "weekday": 5,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E010",
+      "name": "Rani Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Support",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E010",
+          "weekday": 2,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E010",
+          "weekday": 3,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E010",
+          "weekday": 4,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E010",
+          "weekday": 5,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        },
+        {
+          "employeeId": "E010",
+          "weekday": 6,
+          "availableFrom": "07:00",
+          "availableUntil": "14:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E011",
+      "name": "Jatin Demo",
+      "role": "Associate",
+      "status": "Active",
+      "department": "Support",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E011",
+          "weekday": 3,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E011",
+          "weekday": 4,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E011",
+          "weekday": 5,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E011",
+          "weekday": 6,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        },
+        {
+          "employeeId": "E011",
+          "weekday": 0,
+          "availableFrom": "12:00",
+          "availableUntil": "19:00"
+        }
+      ]
+    },
+    {
+      "employeeId": "E012",
+      "name": "Ira Demo",
+      "role": "Lead",
+      "status": "Active",
+      "department": "Support",
+      "weeklyHourLimit": 40,
+      "availability": [
+        {
+          "employeeId": "E012",
+          "weekday": 4,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E012",
+          "weekday": 5,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E012",
+          "weekday": 6,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E012",
+          "weekday": 0,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        },
+        {
+          "employeeId": "E012",
+          "weekday": 1,
+          "availableFrom": "16:00",
+          "availableUntil": "23:00"
+        }
+      ]
+    }
+  ],
+  "shifts": [
+    {
+      "shiftId": "E001-0",
+      "employeeId": "E001",
+      "date": "Mon",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E001-1",
+      "employeeId": "E001",
+      "date": "Tue",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E001-2",
+      "employeeId": "E001",
+      "date": "Wed",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E001-3",
+      "employeeId": "E001",
+      "date": "Thu",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E002-1",
+      "employeeId": "E002",
+      "date": "Tue",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Sales",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E002-2",
+      "employeeId": "E002",
+      "date": "Wed",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Sales",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E002-3",
+      "employeeId": "E002",
+      "date": "Thu",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Sales",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E002-4",
+      "employeeId": "E002",
+      "date": "Fri",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Sales",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E003-2",
+      "employeeId": "E003",
+      "date": "Wed",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Sales",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E003-3",
+      "employeeId": "E003",
+      "date": "Thu",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Sales",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E003-4",
+      "employeeId": "E003",
+      "date": "Fri",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Sales",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E003-5",
+      "employeeId": "E003",
+      "date": "Sat",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Sales",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E004-3",
+      "employeeId": "E004",
+      "date": "Thu",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E004-4",
+      "employeeId": "E004",
+      "date": "Fri",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E004-5",
+      "employeeId": "E004",
+      "date": "Sat",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E004-6",
+      "employeeId": "E004",
+      "date": "Sun",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Sales",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E005-4",
+      "employeeId": "E005",
+      "date": "Fri",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E005-5",
+      "employeeId": "E005",
+      "date": "Sat",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E005-6",
+      "employeeId": "E005",
+      "date": "Sun",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E005-0",
+      "employeeId": "E005",
+      "date": "Mon",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E006-5",
+      "employeeId": "E006",
+      "date": "Sat",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Operations",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E006-6",
+      "employeeId": "E006",
+      "date": "Sun",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Operations",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E006-0",
+      "employeeId": "E006",
+      "date": "Mon",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Operations",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E006-1",
+      "employeeId": "E006",
+      "date": "Tue",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Operations",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E007-6",
+      "employeeId": "E007",
+      "date": "Sun",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Operations",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E007-0",
+      "employeeId": "E007",
+      "date": "Mon",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Operations",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E007-1",
+      "employeeId": "E007",
+      "date": "Tue",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Operations",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E007-2",
+      "employeeId": "E007",
+      "date": "Wed",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Operations",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E008-0",
+      "employeeId": "E008",
+      "date": "Mon",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E008-1",
+      "employeeId": "E008",
+      "date": "Tue",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E008-2",
+      "employeeId": "E008",
+      "date": "Wed",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E008-3",
+      "employeeId": "E008",
+      "date": "Thu",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Operations",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E009-1",
+      "employeeId": "E009",
+      "date": "Tue",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E009-2",
+      "employeeId": "E009",
+      "date": "Wed",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E009-3",
+      "employeeId": "E009",
+      "date": "Thu",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E009-4",
+      "employeeId": "E009",
+      "date": "Fri",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E010-2",
+      "employeeId": "E010",
+      "date": "Wed",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Support",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E010-3",
+      "employeeId": "E010",
+      "date": "Thu",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Support",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E010-4",
+      "employeeId": "E010",
+      "date": "Fri",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Support",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E010-5",
+      "employeeId": "E010",
+      "date": "Sat",
+      "startTime": "07:00",
+      "endTime": "13:00",
+      "department": "Support",
+      "shiftType": "Morning",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E011-3",
+      "employeeId": "E011",
+      "date": "Thu",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Support",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E011-4",
+      "employeeId": "E011",
+      "date": "Fri",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Support",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E011-5",
+      "employeeId": "E011",
+      "date": "Sat",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Support",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E011-6",
+      "employeeId": "E011",
+      "date": "Sun",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "department": "Support",
+      "shiftType": "Afternoon",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E012-4",
+      "employeeId": "E012",
+      "date": "Fri",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E012-5",
+      "employeeId": "E012",
+      "date": "Sat",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E012-6",
+      "employeeId": "E012",
+      "date": "Sun",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    },
+    {
+      "shiftId": "E012-0",
+      "employeeId": "E012",
+      "date": "Mon",
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "department": "Support",
+      "shiftType": "Evening",
+      "breakMinutes": 30
+    }
+  ]
+}
