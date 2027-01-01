@@ -46,3 +46,98 @@ nav button[aria-pressed="true"] {
 .scroll {
   max-height: 65vh;
 }
+
+
+/* Workspace usability and responsive table polish */
+.workspace {
+  box-shadow: 0 8px 28px rgb(24 24 27 / 5%);
+}
+.workspace > aside,
+.workspace > section,
+.workspace > form {
+  min-width: 0;
+}
+nav button {
+  min-height: 40px;
+  border-radius: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+nav button:hover {
+  background: #fff3eb;
+}
+#drop {
+  min-height: 150px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+#drop.over,
+#drop:focus-visible {
+  border-color: var(--accent);
+  background: #ffeadb;
+}
+#files .scroll {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overscroll-behavior-x: contain;
+}
+#files table {
+  min-width: 680px;
+}
+#files thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+}
+#files th {
+  background: #fafafa;
+  white-space: nowrap;
+}
+#files tbody tr:nth-child(even) {
+  background: #fcfcfd;
+}
+#files tbody tr:hover {
+  background: #fff7f1;
+}
+#files td:last-child {
+  white-space: nowrap;
+}
+#files td button {
+  min-height: 34px;
+}
+.stats > div {
+  flex: 1 1 150px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+}
+#rules {
+  align-self: start;
+}
+#rules input,
+#rules select {
+  min-height: 42px;
+}
+@media (max-width: 780px) {
+  #drop {
+    min-height: 120px;
+  }
+  #files .scroll {
+    max-height: 55vh;
+  }
+  .stats > div {
+    flex-basis: calc(50% - 8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav button,
+  #drop {
+    transition: none;
+  }
+}
