@@ -6,6 +6,13 @@ import { rename } from "./renameEngine.js";
 import { download } from "./download.js";
 
 const previewUrls = new WeakMap();
+export function releasePreview(file) {
+  const url = file && previewUrls.get(file);
+  if (url) {
+    URL.revokeObjectURL(url);
+    previewUrls.delete(file);
+  }
+}
 function filePreview(file) {
   if (!file || !file.type?.startsWith("image/")) return null;
   let url = previewUrls.get(file);
