@@ -137,6 +137,7 @@ The entry page loads `js/app.js`. CSS variables define the palette, style rules 
 - [`duplicateDetector.js`](js/duplicateDetector.js) — Compute digests and group repeats.
 - [`fileManager.js`](js/fileManager.js) — Describe files and coordinate readers.
 - [`fileReader.js`](js/fileReader.js) — Convert FileReader events to a promise.
+- [`progress.js`](js/progress.js) — Calculate bounded processing percentages.
 - [`renameEngine.js`](js/renameEngine.js) — Split and transform names.
 - [`report.js`](js/report.js) — Escape and serialize processing metadata as CSV.
 - [`ui.js`](js/ui.js) — Render previews and status totals.
@@ -215,7 +216,7 @@ At a campus festival, three camera cards contribute IMG_1023.jpg through IMG_102
 
 ## Testing
 
-Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains fifteen checks, including duplicate group counts, CSV field escaping, spreadsheet formula-injection protection and CSV row delimiters. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
+Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains nineteen checks, including duplicate group counts, CSV field escaping, spreadsheet formula-injection protection, CSV row delimiters and progress percentage boundaries. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
 
 | ID | Check | Input or action | Expected behavior |
 | --- | --- | --- | --- |
