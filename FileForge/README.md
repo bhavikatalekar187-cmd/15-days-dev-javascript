@@ -212,7 +212,7 @@ At a campus festival, three camera cards contribute IMG_1023.jpg through IMG_102
 
 ## Testing
 
-Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains fourteen checks, including duplicate group counts, CSV field escaping and spreadsheet formula-injection protection. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
+Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains fifteen checks, including duplicate group counts, CSV field escaping, spreadsheet formula-injection protection and CSV row delimiters. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
 
 | ID | Check | Input or action | Expected behavior |
 | --- | --- | --- | --- |
