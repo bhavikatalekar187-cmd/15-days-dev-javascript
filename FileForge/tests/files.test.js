@@ -1,7 +1,8 @@
 import { run } from "./testRunner.js";
 import { split, rename } from "../js/renameEngine.js";
 import { conflicts, valid } from "../js/validator.js";
-import { digest } from "../js/duplicateDetector.js";
+import { digest, groups } from "../js/duplicateDetector.js";
+import { toCSV } from "../js/report.js";
 import { category } from "../js/categorizer.js";
 import { size } from "../js/utils.js";
 run([
@@ -21,5 +22,7 @@ run([
   ["Invalid", false, () => valid("abc?")],
   ["Category", "Videos", () => category(".mp4")],
   ["Size", "1.00 KiB", () => size(1024)],
+  ["Duplicate groups", 2, () => groups([{hash:"same"},{hash:"same"},{hash:"other"}]).get("same")],
+  ["CSV commas", '"a,b.txt"', () => toCSV([{original:"a,b.txt"}]).split("\r\n")[1].split(",")[0]],
   ["Dotfile", [".env", ""], () => split(".env")],
 ]);
