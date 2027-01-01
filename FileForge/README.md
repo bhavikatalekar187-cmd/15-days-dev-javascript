@@ -30,17 +30,17 @@ Choose Add Files or drop several files onto the page. Each row retains the origi
 **Inspect progress**  
 Two workers process the batch. The counter reports completed reads. The final status distinguishes successful hashing from read errors. The footer counts files, aggregate size, matching content groups and repeated proposed names.
 
-**Filter the view**  
-Choose a category or Duplicates. A filter changes the visible rows while the order, summary and rules still cover the entire collection. Remove drops an entry from memory and recomputes sequence numbers.
+**Filter, search and sort**  
+Choose a category or Duplicates, search by filename, proposed name, type, category or status, and sort by name, size or modified date. Search and category filters can be combined. The summary and naming rules still cover the entire collection. Escape clears the search field.
 
-**Preview names**  
-Find and Replace operate on literal text in the stem. Keep the stem, replace it with a sequence or append a sequence. Prefix and suffix wrap that result. Character case applies to the transformed stem. The final extension keeps its original spelling.
+**Preview and undo naming rules**  
+Find and Replace operate on literal text in the stem. Keep the stem, replace it with a sequence or append a sequence. Prefix and suffix wrap that result. Character case applies to the transformed stem. The final extension keeps its original spelling. Undo rename rules restores the previous submitted settings.
 
-**Resolve collisions**  
-Preview refreshes the results. Invalid names and collisions block the affected downloads. Matching hashes are informational because copies with different names may be useful.
+**Review duplicate groups and collisions**  
+Preview refreshes the results. Invalid names and collisions block the affected downloads. Expand each duplicate group to inspect the matching original filenames and statuses before deciding which entries to keep. Matching hashes are informational because copies with different names may be useful.
 
-**Save copies**  
-Download uses a temporary object URL. Where folder access is supported, Save all copies appears for multiple valid processed entries and creates a fresh subfolder. Clear Selection discards the list after confirmation.
+**Save copies and export a report**  
+Download uses a temporary object URL. Where folder access is supported, Save all copies appears for multiple valid processed entries and creates a fresh subfolder. Export CSV report downloads original and proposed names, sizes, file types, categories, processing statuses and SHA-256 values. Clear Selection discards the list after confirmation.
 
 ## Technology stack
 
@@ -133,7 +133,7 @@ The entry page loads `js/app.js`. CSS variables define the palette, style rules 
 - [`duplicateDetector.js`](js/duplicateDetector.js) — Compute digests and group repeats.
 - [`fileManager.js`](js/fileManager.js) — Describe files and coordinate readers.
 - [`fileReader.js`](js/fileReader.js) — Convert FileReader events to a promise.
-- [`renameEngine.js`](js/renameEngine.js) — Split and transform names.
+- [`renameEngine.js`](js/renameEngine.js) — Split and transform names.\n- [`report.js`](js/report.js) — Escape and serialize processing metadata as CSV.
 - [`ui.js`](js/ui.js) — Render previews and status totals.
 - [`utils.js`](js/utils.js) — Format binary sizes.
 - [`validator.js`](js/validator.js) — Check names and collisions.
@@ -210,7 +210,7 @@ At a campus festival, three camera cards contribute IMG_1023.jpg through IMG_102
 
 ## Testing
 
-Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains eleven checks. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
+Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains thirteen checks, including duplicate group counts and CSV field escaping. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
 
 | ID | Check | Input or action | Expected behavior |
 | --- | --- | --- | --- |
@@ -228,7 +228,7 @@ Open [the browser runner](tests/index.html) from Live Server. The test module im
 | 12 | Invalid name | Prefix with a question mark | Invalid name displayed |
 | 13 | Size guard | Select 33 MiB file | Limit message and no digest |
 | 14 | Copy | Download unique renamed text | Original and copy contain identical bytes |
-| 15 | Remove | Remove then clear remaining rows | Totals reach zero |
+| 15 | Remove | Remove then clear remaining rows | Totals reach zero |\n| 16 | Search and sort | Search a partial filename and sort by size | Matching rows appear in selected order |\n| 17 | Undo rules | Apply a new prefix and undo | Previous naming settings return |\n| 18 | Duplicate review | Expand a duplicate group | All matching original names are listed |\n| 19 | CSV report | Export after processing files | CSV contains metadata and escaped fields |\n| 20 | Keyboard | Tab through filters, search, rules and actions | Focus is visible and controls work without a pointer |
 
 ## Troubleshooting
 
