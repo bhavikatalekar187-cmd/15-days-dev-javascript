@@ -4,6 +4,23 @@ import { groups } from "./duplicateDetector.js";
 import { valid, conflicts } from "./validator.js";
 import { rename } from "./renameEngine.js";
 import { download } from "./download.js";
+
+const previewUrls = new WeakMap();
+function filePreview(file) {
+  if (!file || !file.type?.startsWith("image/")) return null;
+  let url = previewUrls.get(file);
+  if (!url) {
+    url = URL.createObjectURL(file);
+    previewUrls.set(file, url);
+  }
+  const image = el("img");
+  image.className = "file-thumbnail";
+  image.src = url;
+  image.alt = "Preview of " + file.name;
+  image.loading = "lazy";
+  image.title = "Image preview: " + file.name;
+  return image;
+}
 export function icon(name) {
   const img = el("img");
   img.src = "assets/icons/" + name.replace(" ", "") + ".svg";
@@ -50,7 +67,9 @@ export function render(files, filter, remove, options = {}) {
   });
   const rows = visible.map((f) => {
     const conflict = bad.has(f.proposed.normalize().toLowerCase());
-    const cell = el("div", icon(f.category), f.original, el("small", f.type || f.category), el("small", new Date(f.modified).toLocaleDateString()));
+    const preview = filePreview(f.file);
+    const cell = el("div", ...(preview ? [preview] : [icon(f.category)]), f.original, el("small", f.type || f.category), el("small", new Date(f.modified).toLocaleDateString()));
+    cell.className = "file-name-cell";
     const state = [f.status, dupes.has(f.hash) ? "Duplicate content" : "", conflict ? "Name conflict" : "", !valid(f.proposed) ? "Invalid name" : ""].filter(Boolean).join(" · ");
     const controls = el("div");
     if (!conflict && valid(f.proposed) && f.hash) {
@@ -63,7 +82,7 @@ export function render(files, filter, remove, options = {}) {
     controls.append(removeButton);
     return [cell, f.proposed || "—", size(f.size), f.category, state, controls];
   });
-  $("files").replaceChildren(rows.length ? table(["Original", "Preview", "Size", "Type", "Status", "Actions"], rows) : el("p", files.length ? "No files match this search and filter." : "Add files to begin."));
+  $("files").replaceChildren(rows.length ? table(["Original / preview", "Preview name", "Size", "Type", "Status", "Actions"], rows) : el("p", files.length ? "No files match this search and filter." : "Add files to begin."));
   $("drop").querySelector("img").hidden = files.length > 0;
   stats("summary", { Files: files.length, "Selected size": size(files.reduce((n, f) => n + f.size, 0)), "Duplicate groups": dupes.size, "Conflicting names": bad.size, "Visible files": visible.length });
   renderDuplicateGroups(files, dupes);
