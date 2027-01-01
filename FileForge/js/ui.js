@@ -26,7 +26,7 @@ function renderDuplicateGroups(files, duplicateCounts) {
     const summary = el("summary", count + " matching files · " + size(members[0].size));
     details.append(summary);
     const items = el("ul");
-    for (const file of members) items.append(el("li", file.original + " · " + file.status));
+    for (const file of members) items.append(el("li", file.original + " → " + file.proposed + " · " + file.status));
     details.append(items);
     list.append(details);
   }
