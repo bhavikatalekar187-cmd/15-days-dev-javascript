@@ -26,6 +26,7 @@
         <button id="clear">
           <img width="18" height="18" alt="" src="assets/icons/clear.svg" />Clear Selection
         </button>
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
       </div>
     </header>
     <main>
@@ -34,7 +35,11 @@
           <h1>File workspace</h1>
           <p>Organize your files without uploading them. Originals stay unchanged.</p>
         </div>
-        <span role="status" id="progress" aria-live="polite"></span>
+        <div class="progress-wrap">
+          <span role="status" id="progress" aria-live="polite">Ready for files</span>
+          <progress id="processing-progress" max="100" value="0" aria-label="File processing progress"></progress>
+          <span id="progress-percent">0%</span>
+        </div>
       </div>
       <p role="alert" id="notice" aria-live="assertive"></p>
       <div class="workspace">
@@ -82,6 +87,15 @@
           <div class="rule-actions">
             <button class="primary">Preview</button>
             <button type="button" id="undo-rules" disabled>Undo rename rules</button>
+          </div>
+          <div class="preset-tools">
+            <label for="preset-list">Saved naming presets</label>
+            <select id="preset-list"><option value="">Choose a saved preset</option></select>
+            <label for="preset-name">Preset name</label>
+            <input id="preset-name" maxlength="40" placeholder="e.g. Event photos" />
+            <button type="button" id="save-preset">Save current preset</button>
+            <button type="button" id="delete-preset" disabled>Delete selected preset</button>
+            <span id="preset-status" role="status" aria-live="polite"></span>
           </div>
           <small>Rules apply to the whole collection. Extensions stay unchanged.</small>
         </form>
