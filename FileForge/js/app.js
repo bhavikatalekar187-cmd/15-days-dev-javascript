@@ -4,6 +4,7 @@ import { categories } from "./categorizer.js";
 import { render, icon, releasePreview } from "./ui.js";
 import { toCSV } from "./report.js";
 import { saveCopies } from "./download.js";
+import { progressPercent } from "./progress.js";
 
 let files = [];
 let filter = "All files";
@@ -22,7 +23,7 @@ function setRules(value) {
 let previousRules = rulesValue();
 
 function setProgress(done, total) {
-  const percent = total ? Math.round((done / total) * 100) : 0;
+  const percent = progressPercent(done, total);
   $("processing-progress").value = percent;
   $("progress-percent").textContent = percent + "%";
   $("progress").textContent = total ? done + " / " + total + " processed" : "Ready for files";
