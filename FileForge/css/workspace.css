@@ -325,3 +325,12 @@ summary:focus-visible {
     width: 100%;
   }
 }
+
+/* Override the general table icon sizing for actual image thumbnails. */
+#files img.file-thumbnail {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  margin: 0;
+  object-fit: cover;
+}
