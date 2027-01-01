@@ -1,0 +1,48 @@
+.workspace {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) 230px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.workspace > * {
+  padding: 16px;
+}
+aside,
+section {
+  border-right: 1px solid var(--line);
+}
+nav {
+  display: grid;
+  gap: 6px;
+}
+nav button {
+  border: 0;
+  text-align: left;
+  font-size: 14px;
+  padding: 8px;
+}
+nav button[aria-pressed="true"] {
+  background: #fff0e5;
+  box-shadow: none;
+  color: #943506;
+}
+.hero {
+  margin: 16px auto;
+}
+#drop {
+  width: 100%;
+  background: #fff9f4;
+  border: 2px dashed #e79d77;
+  color: #8a390e;
+  padding: 28px 8px;
+}
+#drop.over {
+  background: #ffe4c9;
+}
+#files {
+  margin-top: 16px;
+}
+.scroll {
+  max-height: 65vh;
+}

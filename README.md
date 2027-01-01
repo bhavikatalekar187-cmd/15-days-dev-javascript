@@ -17,7 +17,7 @@ Each project has its own folder and README with the problem statement, current f
 | Project5 | 29 Dec 2026 | ImageLab |
 | Project6 | 30 Dec 2026 | QueuePilot |
 | Project7 | 31 Dec 2026 | ShiftSync |
-| Project8 | 01 Jan 2027 | To be announced |
+| Project8 | 01 Jan 2027 | FileForge |
 | Project9 | 02 Jan 2027 | To be announced |
 | Project10 | 03 Jan 2027 | To be announced |
 | Project11 | 04 Jan 2027 | To be announced |
