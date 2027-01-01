@@ -24,5 +24,6 @@ run([
   ["Size", "1.00 KiB", () => size(1024)],
   ["Duplicate groups", 2, () => groups([{hash:"same"},{hash:"same"},{hash:"other"}]).get("same")],
   ["CSV commas", true, () => toCSV([{original:"a,b.txt"}]).includes('"a,b.txt"')],
+  ["CSV formula safety", true, () => toCSV([{original:"=1+1"}]).includes('"\'=1+1"')],
   ["Dotfile", [".env", ""], () => split(".env")],
 ]);
