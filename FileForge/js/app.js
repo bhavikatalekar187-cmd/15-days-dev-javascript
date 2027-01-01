@@ -1,7 +1,7 @@
 import { $, action, report } from "./view.js";
 import { describe, processFiles } from "./fileManager.js";
 import { categories } from "./categorizer.js";
-import { render, icon } from "./ui.js";
+import { render, icon, releasePreview } from "./ui.js";
 import { toCSV } from "./report.js";
 import { saveCopies } from "./download.js";
 
@@ -29,6 +29,8 @@ function setProgress(done, total) {
 }
 function draw() {
   render(files, filter, (id) => {
+    const removed = files.find((f) => f.id === id);
+    if (removed) releasePreview(removed.file);
     files = files.filter((f) => f.id !== id);
     draw();
   }, { search: $("search").value, sort: $("sort").value });
@@ -61,11 +63,13 @@ async function add(list) {
   $("processing-progress").value = 0;
   $("progress-percent").textContent = "0%";
   draw();
-  let done = 0;
+  const total = files.length;
+  let done = files.filter((f) => f.status !== "Queued" && f.status !== "Reading").length;
+  setProgress(done, total);
   $("progress").textContent = "Reading files…";
   await processFiles(batch, () => {
     done++;
-    setProgress(done, batch.length);
+    setProgress(done, total);
   });
   busy = false;
   $("add").disabled = $("clear").disabled = false;
@@ -86,6 +90,7 @@ $("drop").ondragleave = () => $("drop").classList.remove("over");
 
 $("clear").onclick = () => {
   if (files.length && confirm("Clear this list? Disk files are unaffected.")) {
+    files.forEach((f) => releasePreview(f.file));
     files = [];
     filter = "All files";
     draw();
