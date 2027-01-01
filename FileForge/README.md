@@ -243,6 +243,7 @@ Open [the browser runner](tests/index.html) from Live Server. The test module im
 | 22 | Theme | Switch to dark mode and reload | Dark theme is applied and remembered |
 | 23 | Progress | Select several files | Progress percentage advances to 100% |
 | 24 | Presets | Save, load and delete a naming preset | Settings persist across reloads on the same browser |
+| 25 | Progress helper | Run the progress percentage cases | Empty batches return 0; values are rounded and capped at 100 |
 
 ## Troubleshooting
 
