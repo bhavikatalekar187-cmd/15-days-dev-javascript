@@ -28,13 +28,16 @@ Protect original files, constrain concurrent reads and separate the naming polic
 Choose Add Files or drop several files onto the page. Each row retains the original name, byte count, last modification date, MIME type and extension category. Files above 32 MiB show an error instead of being read.
 
 **Inspect progress**  
-Two workers process the batch. The counter reports completed reads. The final status distinguishes successful hashing from read errors. The footer counts files, aggregate size, matching content groups and repeated proposed names.
+Two workers process the batch. A live progress bar and percentage report completed reads. The final status distinguishes successful hashing from read errors. The footer counts files, aggregate size, matching content groups and repeated proposed names.
+
+**Preview images and switch themes**  
+Image files display local thumbnails in the collection without uploading their contents. The theme control switches between light and dark palettes; the choice is remembered in this browser.
 
 **Filter, search and sort**  
 Choose a category or Duplicates, search by filename, proposed name, type, category or status, and sort by name, size or modified date. Search and category filters can be combined. The summary and naming rules still cover the entire collection. Escape clears the search field.
 
 **Preview and undo naming rules**  
-Find and Replace operate on literal text in the stem. Keep the stem, replace it with a sequence or append a sequence. Prefix and suffix wrap that result. Character case applies to the transformed stem. The final extension keeps its original spelling. Undo rename rules restores the previous submitted settings.
+Find and Replace operate on literal text in the stem. Keep the stem, replace it with a sequence or append a sequence. Prefix and suffix wrap that result. Character case applies to the transformed stem. The final extension keeps its original spelling. Undo rename rules restores the previous submitted settings. Save named presets to browser storage and load or delete them later on the same device.
 
 **Review duplicate groups and collisions**  
 Preview refreshes the results. Invalid names and collisions block the affected downloads. Expand each duplicate group to inspect the matching original filenames and statuses before deciding which entries to keep. Matching hashes are informational because copies with different names may be useful.
@@ -236,6 +239,10 @@ Open [the browser runner](tests/index.html) from Live Server. The test module im
 | 18 | Duplicate review | Expand a duplicate group | All matching original names are listed |
 | 19 | CSV report | Export after processing files | CSV contains metadata and escaped fields |
 | 20 | Keyboard | Tab through filters, search, rules and actions | Focus is visible and controls work without a pointer |
+| 21 | Image preview | Select a local JPEG or PNG | A thumbnail appears in its file row |
+| 22 | Theme | Switch to dark mode and reload | Dark theme is applied and remembered |
+| 23 | Progress | Select several files | Progress percentage advances to 100% |
+| 24 | Presets | Save, load and delete a naming preset | Settings persist across reloads on the same browser |
 
 ## Troubleshooting
 
