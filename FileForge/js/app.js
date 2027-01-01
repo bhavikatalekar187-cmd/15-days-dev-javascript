@@ -21,6 +21,12 @@ function setRules(value) {
 }
 let previousRules = rulesValue();
 
+function setProgress(done, total) {
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  $("processing-progress").value = percent;
+  $("progress-percent").textContent = percent + "%";
+  $("progress").textContent = total ? done + " / " + total + " processed" : "Ready for files";
+}
 function draw() {
   render(files, filter, (id) => {
     files = files.filter((f) => f.id !== id);
@@ -30,7 +36,11 @@ function draw() {
     b.setAttribute("aria-pressed", b.textContent.trim() === filter ? "true" : "false");
   $("undo-rules").disabled = !undoRules;
   $("export-report").disabled = files.length === 0;
-  if (!busy) $("progress").textContent = files.length ? "Processing finished" : "Ready for files";
+  if (!busy && files.length) {
+    const finished = files.filter((f) => f.status !== "Queued" && f.status !== "Reading").length;
+    setProgress(finished, files.length);
+  }
+  if (!files.length && !busy) setProgress(0, 0);
 }
 
 for (const name of ["All files", ...categories, "Duplicates"]) {
@@ -48,16 +58,14 @@ async function add(list) {
   filter = "All files";
   busy = true;
   $("add").disabled = $("clear").disabled = true;
+  $("processing-progress").value = 0;
+  $("progress-percent").textContent = "0%";
   draw();
   let done = 0;
-  let last = 0;
   $("progress").textContent = "Reading files…";
   await processFiles(batch, () => {
     done++;
-    if (performance.now() - last > 80) {
-      last = performance.now();
-      $("progress").textContent = done + " / " + batch.length + " processed";
-    }
+    setProgress(done, batch.length);
   });
   busy = false;
   $("add").disabled = $("clear").disabled = false;
@@ -111,6 +119,76 @@ $("search").onkeydown = (e) => {
   }
 };
 $("sort").onchange = draw;
+
+const THEME_KEY = "fileforge-theme";
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme-toggle").textContent = dark ? "Light mode" : "Dark mode";
+  $("theme-toggle").setAttribute("aria-pressed", String(dark));
+  try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch {}
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch {}
+applyTheme(savedTheme);
+$("theme-toggle").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+const PRESET_KEY = "fileforge-naming-presets";
+function readPresets() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PRESET_KEY) || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch { return {}; }
+}
+let presets = readPresets();
+function refreshPresets(selected = "") {
+  const select = $("preset-list");
+  select.replaceChildren(new Option("Choose a saved preset", ""));
+  for (const name of Object.keys(presets).sort((a, b) => a.localeCompare(b))) select.add(new Option(name, name));
+  select.value = selected;
+  $("delete-preset").disabled = !selected || !presets[selected];
+}
+$("save-preset").onclick = () => {
+  const name = $("preset-name").value.trim();
+  if (!name) {
+    $("preset-status").textContent = "Enter a name for this preset.";
+    $("preset-name").focus();
+    return;
+  }
+  presets[name] = rulesValue();
+  try {
+    localStorage.setItem(PRESET_KEY, JSON.stringify(presets));
+    refreshPresets(name);
+    $("preset-status").textContent = "Saved “" + name + "” on this device.";
+  } catch {
+    $("preset-status").textContent = "Could not save. Check browser storage settings.";
+  }
+};
+$("preset-list").onchange = (e) => {
+  const name = e.target.value;
+  $("delete-preset").disabled = !name || !presets[name];
+  if (!name || !presets[name]) return;
+  setRules(presets[name]);
+  previousRules = rulesValue();
+  undoRules = null;
+  draw();
+  $("preset-name").value = name;
+  $("preset-status").textContent = "Loaded “" + name + "”.";
+};
+$("delete-preset").onclick = () => {
+  const name = $("preset-list").value;
+  if (!name || !presets[name]) return;
+  delete presets[name];
+  try {
+    localStorage.setItem(PRESET_KEY, JSON.stringify(presets));
+    refreshPresets();
+    $("preset-name").value = "";
+    $("preset-status").textContent = "Deleted “" + name + "”.";
+  } catch {
+    $("preset-status").textContent = "Could not update browser storage.";
+  }
+};
+refreshPresets();
 
 $("export-report").onclick = () => {
   const csv = toCSV(files);
