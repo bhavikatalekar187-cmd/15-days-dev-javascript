@@ -2,6 +2,7 @@ import { $, action, report } from "./view.js";
 import { describe, processFiles } from "./fileManager.js";
 import { categories } from "./categorizer.js";
 import { render, icon } from "./ui.js";
+import { toCSV } from "./report.js";
 let files = [], filter = "All files", busy = false;
 let undoRules = null;\nlet previousRules = rulesValue();
 function rulesValue() {
@@ -93,10 +94,6 @@ $("search").onkeydown = (e) => {
   }
 };
 $("sort").onchange = draw;
-function csvCell(value) {
-  const text = String(value ?? "");
-  return '"' + text.replace(/"/g, '""') + '"';
-}
 $("export-report").onclick = () => {
   const headers = ["Original name", "Proposed name", "Size (bytes)", "Type", "Category", "Status", "SHA-256"];
   const rows = files.map((f) => [f.original, f.proposed, f.size, f.type, f.category, f.status, f.hash || ""]);
