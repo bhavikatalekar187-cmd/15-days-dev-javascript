@@ -19,10 +19,29 @@ run([
       (await digest(new File(["abc"], "b"))),
   ],
   ["Invalid", false, () => valid("abc?")],
-  ["Reserved COM9", false, () => valid("COM9.txt")],
-  ["Reserved COM superscript", false, () => valid("COM¹.txt")],
-  ["Reserved LPT superscript", false, () => valid("LPT³.log")],
-  ["COM0 is not a reserved device name", true, () => valid("COM0.txt")],
+  [
+    "Reserved COM numeric names (case-insensitive)",
+    false,
+    () =>
+      ["COM1.txt", "COM2.txt", "COM3.txt", "COM4.txt", "COM5.txt", "COM6.txt", "COM7.txt", "COM8.txt", "COM9.txt", "com1.txt", "cOm9.log"].some(valid),
+  ],
+  [
+    "Reserved LPT numeric names (case-insensitive)",
+    false,
+    () =>
+      ["LPT1.txt", "LPT2.txt", "LPT3.txt", "LPT4.txt", "LPT5.txt", "LPT6.txt", "LPT7.txt", "LPT8.txt", "LPT9.txt", "lpt1.txt", "LpT9.log"].some(valid),
+  ],
+  [
+    "Reserved superscript device aliases",
+    false,
+    () =>
+      ["COM¹.txt", "COM².txt", "COM³.txt", "LPT¹.txt", "LPT².txt", "LPT³.txt"].some(valid),
+  ],
+  [
+    "Non-reserved COM and LPT numbers remain valid",
+    true,
+    () => ["COM0.txt", "LPT0.txt", "COM10.txt", "LPT10.txt"].every(valid),
+  ],
   ["Category", "Videos", () => category(".mp4")],
   ["Size", "1.00 KiB", () => size(1024)],
   ["Dotfile", [".env", ""], () => split(".env")],
