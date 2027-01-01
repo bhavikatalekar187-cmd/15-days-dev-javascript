@@ -25,5 +25,6 @@ run([
   ["Duplicate groups", 2, () => groups([{hash:"same"},{hash:"same"},{hash:"other"}]).get("same")],
   ["CSV commas", true, () => toCSV([{original:"a,b.txt"}]).includes('"a,b.txt"')],
   ["CSV formula safety", true, () => toCSV([{original:"=1+1"}]).includes('"\'=1+1"')],
+  ["CSV row endings", true, () => toCSV([{original:"a.txt"}]).includes("\r\n")],
   ["Dotfile", [".env", ""], () => split(".env")],
 ]);
