@@ -38,6 +38,11 @@ run([
       ["COM¹.txt", "COM².txt", "COM³.txt", "LPT¹.txt", "LPT².txt", "LPT³.txt"].some(valid),
   ],
   [
+    "Reserved device names without extensions",
+    false,
+    () => ["COM1", "COM9", "LPT1", "LPT9", "COM¹", "LPT³"].some(valid),
+  ],
+  [
     "Non-reserved COM and LPT numbers remain valid",
     true,
     () => ["COM0.txt", "LPT0.txt", "COM10.txt", "LPT10.txt"].every(valid),
