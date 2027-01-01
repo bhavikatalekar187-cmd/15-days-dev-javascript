@@ -112,6 +112,7 @@ FileForge/
 │   ├── fileManager.js
 │   ├── fileReader.js
 │   ├── renameEngine.js
+│   ├── report.js
 │   ├── ui.js
 │   ├── utils.js
 │   ├── validator.js
@@ -133,7 +134,8 @@ The entry page loads `js/app.js`. CSS variables define the palette, style rules 
 - [`duplicateDetector.js`](js/duplicateDetector.js) — Compute digests and group repeats.
 - [`fileManager.js`](js/fileManager.js) — Describe files and coordinate readers.
 - [`fileReader.js`](js/fileReader.js) — Convert FileReader events to a promise.
-- [`renameEngine.js`](js/renameEngine.js) — Split and transform names.\n- [`report.js`](js/report.js) — Escape and serialize processing metadata as CSV.
+- [`renameEngine.js`](js/renameEngine.js) — Split and transform names.
+- [`report.js`](js/report.js) — Escape and serialize processing metadata as CSV.
 - [`ui.js`](js/ui.js) — Render previews and status totals.
 - [`utils.js`](js/utils.js) — Format binary sizes.
 - [`validator.js`](js/validator.js) — Check names and collisions.
@@ -228,7 +230,12 @@ Open [the browser runner](tests/index.html) from Live Server. The test module im
 | 12 | Invalid name | Prefix with a question mark | Invalid name displayed |
 | 13 | Size guard | Select 33 MiB file | Limit message and no digest |
 | 14 | Copy | Download unique renamed text | Original and copy contain identical bytes |
-| 15 | Remove | Remove then clear remaining rows | Totals reach zero |\n| 16 | Search and sort | Search a partial filename and sort by size | Matching rows appear in selected order |\n| 17 | Undo rules | Apply a new prefix and undo | Previous naming settings return |\n| 18 | Duplicate review | Expand a duplicate group | All matching original names are listed |\n| 19 | CSV report | Export after processing files | CSV contains metadata and escaped fields |\n| 20 | Keyboard | Tab through filters, search, rules and actions | Focus is visible and controls work without a pointer |
+| 15 | Remove | Remove then clear remaining rows | Totals reach zero |
+| 16 | Search and sort | Search a partial filename and sort by size | Matching rows appear in selected order |
+| 17 | Undo rules | Apply a new prefix and undo | Previous naming settings return |
+| 18 | Duplicate review | Expand a duplicate group | All matching original names are listed |
+| 19 | CSV report | Export after processing files | CSV contains metadata and escaped fields |
+| 20 | Keyboard | Tab through filters, search, rules and actions | Focus is visible and controls work without a pointer |
 
 ## Troubleshooting
 
