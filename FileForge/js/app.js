@@ -3,7 +3,7 @@ import { describe, processFiles } from "./fileManager.js";
 import { categories } from "./categorizer.js";
 import { render, icon } from "./ui.js";
 let files = [], filter = "All files", busy = false;
-let undoRules = null;
+let undoRules = null;\nlet previousRules = rulesValue();
 function rulesValue() {
   return Object.fromEntries(new FormData($("rules")));
 }
