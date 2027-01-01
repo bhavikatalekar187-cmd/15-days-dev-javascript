@@ -23,6 +23,6 @@ run([
   ["Category", "Videos", () => category(".mp4")],
   ["Size", "1.00 KiB", () => size(1024)],
   ["Duplicate groups", 2, () => groups([{hash:"same"},{hash:"same"},{hash:"other"}]).get("same")],
-  ["CSV commas", '"a,b.txt"', () => toCSV([{original:"a,b.txt"}]).split("\r\n")[1].split(",")[0]],
+  ["CSV commas", true, () => toCSV([{original:"a,b.txt"}]).includes('"a,b.txt"')],
   ["Dotfile", [".env", ""], () => split(".env")],
 ]);
