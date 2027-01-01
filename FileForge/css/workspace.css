@@ -218,3 +218,110 @@ summary:focus-visible {
     margin-top: 4px;
   }
 }
+
+
+/* File preview, progress feedback, presets and theme support */
+.file-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 190px;
+}
+.file-thumbnail {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.progress-wrap {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: min(280px, 100%);
+}
+#processing-progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--accent);
+}
+#progress-percent {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.preset-tools {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.preset-tools label {
+  margin: 4px 0 0;
+}
+.preset-tools button {
+  width: 100%;
+}
+#preset-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+:root[data-theme="dark"] .workspace,
+:root[data-theme="dark"] .duplicate-review,
+:root[data-theme="dark"] .stats > div {
+  background: var(--card);
+  color: var(--ink);
+}
+:root[data-theme="dark"] header {
+  background: #090b0f;
+  color: var(--ink);
+}
+:root[data-theme="dark"] #bulk,
+:root[data-theme="dark"] #clear,
+:root[data-theme="dark"] #theme-toggle {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] #drop {
+  background: #24202a;
+  border-color: #a66b43;
+  color: #ffd4b5;
+}
+:root[data-theme="dark"] #drop.over {
+  background: #38291f;
+}
+:root[data-theme="dark"] #files th,
+:root[data-theme="dark"] #files tbody tr:nth-child(even) {
+  background: #202630;
+}
+:root[data-theme="dark"] #files tbody tr:hover,
+:root[data-theme="dark"] nav button:hover,
+:root[data-theme="dark"] nav button[aria-pressed="true"] {
+  background: #33291f;
+  color: #ffd2ad;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] button {
+  background-color: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .primary {
+  background: var(--accent);
+  color: #21150c;
+}
+:root[data-theme="dark"] #progress {
+  color: #a8c7ff;
+}
+@media (max-width: 760px) {
+  .progress-wrap {
+    width: 100%;
+  }
+}
