@@ -3,8 +3,13 @@ import { describe, processFiles } from "./fileManager.js";
 import { categories } from "./categorizer.js";
 import { render, icon } from "./ui.js";
 import { toCSV } from "./report.js";
-let files = [], filter = "All files", busy = false;
-let undoRules = null;\nlet previousRules = rulesValue();
+import { saveCopies } from "./download.js";
+
+let files = [];
+let filter = "All files";
+let busy = false;
+let undoRules = null;
+
 function rulesValue() {
   return Object.fromEntries(new FormData($("rules")));
 }
@@ -14,23 +19,27 @@ function setRules(value) {
     if (field) field.value = next;
   }
 }
+let previousRules = rulesValue();
+
 function draw() {
   render(files, filter, (id) => {
     files = files.filter((f) => f.id !== id);
     draw();
   }, { search: $("search").value, sort: $("sort").value });
   for (const b of $("filters").children)
-    b.setAttribute("aria-pressed", b.textContent.trim() === filter);
+    b.setAttribute("aria-pressed", b.textContent.trim() === filter ? "true" : "false");
   $("undo-rules").disabled = !undoRules;
   $("export-report").disabled = files.length === 0;
   if (!busy) $("progress").textContent = files.length ? "Processing finished" : "Ready for files";
 }
+
 for (const name of ["All files", ...categories, "Duplicates"]) {
   const button = action(name, () => { filter = name; draw(); });
   button.setAttribute("aria-pressed", name === filter ? "true" : "false");
   button.prepend(icon(name));
   $("filters").append(button);
 }
+
 async function add(list) {
   if (busy || !list.length) return;
   report();
@@ -40,7 +49,8 @@ async function add(list) {
   busy = true;
   $("add").disabled = $("clear").disabled = true;
   draw();
-  let done = 0, last = 0;
+  let done = 0;
+  let last = 0;
   $("progress").textContent = "Reading files…";
   await processFiles(batch, () => {
     done++;
@@ -53,6 +63,7 @@ async function add(list) {
   $("add").disabled = $("clear").disabled = false;
   draw();
 }
+
 $("picker").onchange = (e) => { add(e.target.files); e.target.value = ""; };
 $("drop").onclick = $("add").onclick = () => $("picker").click();
 window.ondragover = (e) => e.preventDefault();
@@ -64,16 +75,20 @@ window.ondrop = (e) => {
 };
 $("drop").ondragenter = () => $("drop").classList.add("over");
 $("drop").ondragleave = () => $("drop").classList.remove("over");
+
 $("clear").onclick = () => {
   if (files.length && confirm("Clear this list? Disk files are unaffected.")) {
-    files = []; filter = "All files"; draw();
+    files = [];
+    filter = "All files";
+    draw();
   }
 };
+
 $("rules").onsubmit = (e) => {
   e.preventDefault();
   const next = rulesValue();
-  undoRules = rulesValue();
-  setRules(next);
+  undoRules = { ...previousRules };
+  previousRules = { ...next };
   draw();
   $("progress").textContent = "Preview updated · " + files.length + " files";
 };
@@ -82,10 +97,12 @@ $("undo-rules").onclick = () => {
   if (!undoRules) return;
   const restore = undoRules;
   undoRules = null;
+  previousRules = { ...restore };
   setRules(restore);
   draw();
   $("progress").textContent = "Previous naming settings restored";
 };
+
 $("search").oninput = draw;
 $("search").onkeydown = (e) => {
   if (e.key === "Escape" && e.currentTarget.value) {
@@ -94,10 +111,9 @@ $("search").onkeydown = (e) => {
   }
 };
 $("sort").onchange = draw;
+
 $("export-report").onclick = () => {
-  const headers = ["Original name", "Proposed name", "Size (bytes)", "Type", "Category", "Status", "SHA-256"];
-  const rows = files.map((f) => [f.original, f.proposed, f.size, f.type, f.category, f.status, f.hash || ""]);
-  const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const csv = toCSV(files);
   const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
@@ -108,7 +124,7 @@ $("export-report").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   $("export-status").textContent = "CSV report prepared for " + files.length + " files.";
 };
-import { saveCopies } from "./download.js";
+
 $("bulk").onclick = async () => {
   const batch = files.map((f) => ({ ...f }));
   $("bulk").disabled = true;
@@ -117,6 +133,9 @@ $("bulk").onclick = async () => {
     report(batch.length + " copies saved to " + name);
   } catch (e) {
     report("Save stopped. Check the selected folder for any copies already written. " + e.message);
-  } finally { $("bulk").disabled = false; }
+  } finally {
+    $("bulk").disabled = false;
+  }
 };
+
 draw();
