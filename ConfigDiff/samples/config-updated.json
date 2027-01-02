@@ -1,0 +1,10 @@
+{
+  "app": "Campus Studio",
+  "version": "1.5",
+  "environment": "preview",
+  "server": { "port": 5000, "cache": true },
+  "ui": { "theme": "dark", "fontSize": "14px" },
+  "notifications": { "enabled": false, "channels": ["email"] },
+  "features": [{ "id": "events", "tabs": ["browse", "book", "share"] }],
+  "locale": "en-IN"
+}

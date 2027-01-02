@@ -1,0 +1,35 @@
+#tree {
+  font-family: monospace;
+  overflow: auto;
+  max-height: 65vh;
+}
+details {
+  padding: 6px 0 6px 14px;
+  border-left: 1px solid #374661;
+}
+summary {
+  color: #90bfff;
+}
+article {
+  border-left: 3px solid currentColor;
+  padding: 8px;
+  margin: 6px 0;
+  background: #111827;
+  color: #adb7c7;
+}
+article pre {
+  margin: 4px;
+  color: #eef3fe;
+}
+.added {
+  color: #3fb950;
+}
+.removed {
+  color: #ff7a74;
+}
+.modified {
+  color: #e8ae37;
+}
+.type {
+  color: #c8a3ff;
+}

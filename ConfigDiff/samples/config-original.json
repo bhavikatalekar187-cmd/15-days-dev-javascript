@@ -1,0 +1,10 @@
+{
+  "app": "Campus Studio",
+  "version": "1.4",
+  "environment": "test",
+  "server": { "port": 3000, "cache": false },
+  "ui": { "theme": "light", "fontSize": 14 },
+  "notifications": { "enabled": true, "channels": ["email", "desktop"] },
+  "features": [{ "id": "events", "tabs": ["browse", "join"] }],
+  "oldBanner": null
+}

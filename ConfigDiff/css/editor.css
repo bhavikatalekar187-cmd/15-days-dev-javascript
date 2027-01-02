@@ -1,0 +1,48 @@
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.editors section {
+  border: 1px solid var(--line);
+  background: #161b22;
+  padding: 12px;
+  border-radius: 6px;
+}
+.editors button {
+  padding: 5px 10px;
+  font-size: 13px;
+  background: #1f2937;
+}
+.code {
+  display: flex;
+  margin: 12px -12px;
+  border-block: 1px solid var(--line);
+  height: 40vh;
+  min-height: 240px;
+}
+.code pre,
+.code textarea {
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 0;
+  white-space: pre;
+  font: 14px/22px monospace;
+  resize: none;
+  background: #111827;
+  color: #c8e2ff;
+  tab-size: 2;
+}
+.code pre {
+  flex: none;
+  width: 70px;
+  text-align: right;
+  overflow: hidden;
+  color: #96a4b8;
+  background: #0d1117;
+}
+.editors span {
+  font-size: 13px;
+  color: #87c5fd;
+}

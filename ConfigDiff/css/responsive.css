@@ -1,0 +1,53 @@
+@media (max-width: 760px) {
+  main {
+    padding: 14px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .hero {
+    width: 96px;
+  }
+  header,
+  .row,
+  nav {
+    gap: 8px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  button {
+    padding: 10px;
+  }
+  .stats {
+    gap: 12px;
+  }
+  .stats b {
+    font-size: 19px;
+  }
+  th,
+  td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 850px) {
+  .editors {
+    grid-template-columns: 1fr;
+  }
+  .code pre {
+    width: 54px;
+    font-size: 12px;
+  }
+  .code {
+    height: 30vh;
+  }
+  #intro .hero {
+    display: none;
+  }
+}
