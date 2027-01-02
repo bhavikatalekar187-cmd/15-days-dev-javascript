@@ -39,6 +39,9 @@ Format JSON indents populated inputs by two spaces. Copy formatted places the se
 **Inspect results**  
 Compare displays additions, removals, modified values, type changes and their sum. Expand branches to see paths and old and new values. A matching result still shows the parsed leaves.
 
+**Export a report**  
+After a successful comparison, choose Export report to download a portable JSON report with a timestamp, summary counts and each changed path with its original and updated value. The export stays local to the browser; review the values before sharing because configuration data may be sensitive.
+
 **Refresh the comparison**  
 Typing immediately discards the previous result. Clear asks before removing both documents. Recompare after an edit to calculate fresh counts.
 
@@ -104,6 +107,7 @@ ConfigDiff/
 │   ├── fileHandler.js
 │   ├── formatter.js
 │   ├── parser.js
+│   ├── report.js
 │   ├── statistics.js
 │   ├── treeRenderer.js
 │   ├── utils.js
@@ -169,7 +173,7 @@ For n visited entries and maximum depth d, copying path segments can take O(n ×
 
 ## Browser APIs and data storage
 
-Inputs remain in the current tab. No document is saved to browser storage. Each editor accepts 250,000 UTF-16 code units and each parsed input is limited to 5,000 nodes and 50 levels counting the root. Files also have a 1 MB byte limit. Clipboard writes depend on browser permission. Parsing uses native JSON number precision and retains the final instance of a repeated key.
+Inputs remain in the current tab. No document is saved to browser storage. An exported report contains changed values and paths; review it before sharing or storing it. Each editor accepts 250,000 UTF-16 code units and each parsed input is limited to 5,000 nodes and 50 levels counting the root. Files also have a 1 MB byte limit. Clipboard writes depend on browser permission. Parsing uses native JSON number precision and retains the final instance of a repeated key.
 
 ## Interface and design
 
@@ -206,7 +210,7 @@ A developer changes a server port and adjusts notification channels. Compare the
 
 ## Testing
 
-Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains eleven checks. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
+Open [the browser runner](tests/index.html) from Live Server. The test module imports application functions and passes cases to `testRunner.js`. Wait for the summary, compare expected and actual values, then reload to rerun. The runner contains thirteen checks. The following manual scenarios cover additional interactions. Use disposable local data for destructive checks.
 
 | ID | Check | Input or action | Expected behavior |
 | --- | --- | --- | --- |
@@ -225,6 +229,8 @@ Open [the browser runner](tests/index.html) from Live Server. The test module im
 | 13 | Format | Compact valid input | Indented text |
 | 14 | Clipboard | Copy with permission | Formatted document copied |
 | 15 | Clear | Accept clear dialog | Editors and result reset |
+| 16 | Export | Compare two documents, then export | JSON report includes counts, paths and changed values |
+| 17 | Stale report | Edit either document after comparing | Export is disabled until the next successful comparison |
 
 ## Troubleshooting
 
