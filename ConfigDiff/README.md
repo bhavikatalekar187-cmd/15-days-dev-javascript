@@ -202,10 +202,10 @@ Open the folder in VS Code manually if the `code` command is unavailable. Instal
 
 1. Choose Load sample and inspect the two Campus Studio versions.
 2. Press Swap documents to reverse the comparison direction when needed.
-3. Press Compare, then choose Export report to save the structured result as JSON. Open server to see the port change from 3000 to 5000.
-3. Expand ui and inspect fontSize. The number 14 became the string 14px, so this is a type change.
-4. Inspect oldBanner and locale. The former was present with null and was removed. The latter was added.
-5. Format both inputs and compare again. Whitespace changes leave the totals unchanged.
+3. Press Compare, then choose Export report to save the structured result as JSON.
+4. Expand server to see the port change from 3000 to 5000, then expand ui and inspect fontSize. The number 14 became the string 14px, so this is a type change.
+5. Inspect oldBanner and locale. The former was present with null and was removed. The latter was added.
+6. Format both inputs and compare again. Whitespace changes leave the totals unchanged.
 
 ## Worked example
 
