@@ -18,6 +18,11 @@ const editors = ["Original JSON", "Updated JSON"].map((name) =>
 function fill(values) {
   editors.forEach((e, i) => e.set(values[i]));
 }
+$("swap").onclick = () => {
+  const values = editors.map((e) => e.get());
+  fill(values.reverse());
+  report("Original and updated documents swapped. Compare again to refresh results.");
+};
 $("clear").onclick = () => {
   if (confirm("Clear both editors?")) fill(["", ""]);
 };
