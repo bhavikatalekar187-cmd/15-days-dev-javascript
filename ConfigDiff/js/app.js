@@ -6,7 +6,11 @@ import { parse } from "./parser.js";
 import { diff } from "./diffEngine.js";
 import { summary } from "./statistics.js";
 import { renderTree } from "./treeRenderer.js";
+import { buildReport } from "./report.js";
+let latestReport = null;
 function reset() {
+  latestReport = null;
+  $("export").disabled = true;
   report();
   $("tree").replaceChildren();
   $("stats").replaceChildren();
@@ -39,21 +43,35 @@ $("compare").onclick = () => {
   reset();
   try {
     const [a, b] = editors.map((e) => parse(e.get()));
-    const root = diff(a, b),
-      s = summary(root);
+    const root = diff(a, b);
+    const counts = summary(root);
+    latestReport = buildReport(root, counts);
+    $("export").disabled = false;
     stats("stats", {
-      Added: s.added,
-      Removed: s.removed,
-      Modified: s.modified,
-      "Type changes": s.type,
-      "Total differences": s.total,
+      Added: counts.added,
+      Removed: counts.removed,
+      Modified: counts.modified,
+      "Type changes": counts.type,
+      "Total differences": counts.total,
     });
     $("intro").hidden = true;
     $("tree").replaceChildren(
-      s.total ? "Changes detected" : "Documents match",
+      counts.total ? "Changes detected" : "Documents match",
       renderTree(root),
     );
   } catch (e) {
     report(e);
   }
+};
+$("export").onclick = () => {
+  if (!latestReport) return;
+  const blob = new Blob([JSON.stringify(latestReport, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "configdiff-report-" + new Date().toISOString().slice(0, 10) + ".json";
+  link.click();
+  URL.revokeObjectURL(url);
 };
