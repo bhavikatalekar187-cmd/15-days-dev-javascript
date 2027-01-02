@@ -39,6 +39,9 @@ Format JSON indents populated inputs by two spaces. Copy formatted places the se
 **Swap documents**  
 Swap documents reverses the original and updated inputs without losing either value. Compare again to inspect the changes in the opposite direction.
 
+**Export a report**  
+After a successful comparison, choose Export report to download `configdiff-report.json`. The report contains the summary counts and the structured change tree. Editing either document clears the previous report so stale results cannot be exported.
+
 **Inspect results**  
 Compare displays additions, removals, modified values, type changes and their sum. Expand branches to see paths and old and new values. A matching result still shows the parsed leaves.
 
@@ -199,7 +202,7 @@ Open the folder in VS Code manually if the `code` command is unavailable. Instal
 
 1. Choose Load sample and inspect the two Campus Studio versions.
 2. Press Swap documents to reverse the comparison direction when needed.
-3. Press Compare. Open server to see the port change from 3000 to 5000.
+3. Press Compare, then choose Export report to save the structured result as JSON. Open server to see the port change from 3000 to 5000.
 3. Expand ui and inspect fontSize. The number 14 became the string 14px, so this is a type change.
 4. Inspect oldBanner and locale. The former was present with null and was removed. The latter was added.
 5. Format both inputs and compare again. Whitespace changes leave the totals unchanged.
